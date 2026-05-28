@@ -1,0 +1,3589 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЭПС — Электроподвижной состав | Профессия будущего</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e31e24;
+            --primary-dark: #b01519;
+            --secondary: #1a1a2e;
+            --accent: #f5a623;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --light: #ffffff;
+            --gray: #8892a4;
+            --card-bg: #12121f;
+            --card-border: rgba(227, 30, 36, 0.2);
+            --gradient-red: linear-gradient(135deg, #e31e24, #ff6b6b);
+            --gradient-dark: linear-gradient(135deg, #1a1a2e, #0a0a0f);
+            --gradient-gold: linear-gradient(135deg, #f5a623, #f7c066);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        /* ===== LOADER ===== */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-train {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: trainMove 1.5s ease-in-out infinite;
+        }
+
+        @keyframes trainMove {
+            0%, 100% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .loader-bar-fill {
+            height: 100%;
+            background: var(--gradient-red);
+            border-radius: 3px;
+            animation: loadFill 2s ease forwards;
+        }
+
+        @keyframes loadFill {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        .loader-text {
+            margin-top: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: var(--gray);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(227, 30, 36, 0.15);
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-red);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 4px 20px rgba(227, 30, 36, 0.4);
+        }
+
+        .nav-logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .nav-logo-text span {
+            color: var(--primary);
+        }
+
+        .nav-logo-sub {
+            font-size: 10px;
+            color: var(--gray);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.7);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gradient-red);
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 20px rgba(227, 30, 36, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(227, 30, 36, 0.5) !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .burger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(227, 30, 36, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(245, 166, 35, 0.08) 0%, transparent 50%),
+                linear-gradient(to bottom, #050508 0%, #0a0a0f 50%, #050508 100%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(227, 30, 36, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(227, 30, 36, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(60px); }
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: particleFloat linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 40px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(227, 30, 36, 0.1);
+            border: 1px solid rgba(227, 30, 36, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ff6b6b;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(227, 30, 36, 0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(227, 30, 36, 0); }
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(40px, 5vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .hero-title .line-red {
+            color: var(--primary);
+            display: block;
+        }
+
+        .hero-title .line-accent {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 17px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 0.7s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.9s both;
+        }
+
+        .btn-primary {
+            background: var(--gradient-red);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            text-transform: uppercase;
+            box-shadow: 0 8px 30px rgba(227, 30, 36, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(227, 30, 36, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            text-transform: uppercase;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            animation: fadeInUp 0.8s ease 1.1s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 11px;
+            color: var(--gray);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInRight 1s ease 0.5s both;
+        }
+
+        .hero-train-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-train-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-red);
+        }
+
+        .train-emoji-big {
+            font-size: 100px;
+            text-align: center;
+            display: block;
+            margin-bottom: 20px;
+            animation: trainBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes trainBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+
+        .train-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .train-info-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .train-info-item:hover {
+            border-color: rgba(227, 30, 36, 0.3);
+            background: rgba(227, 30, 36, 0.05);
+        }
+
+        .train-info-item-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .train-info-item-label {
+            font-size: 11px;
+            color: var(--gray);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .train-info-item-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            margin-top: 3px;
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .floating-badge-1 {
+            top: -20px;
+            right: -20px;
+            animation: float1 4s ease-in-out infinite;
+        }
+
+        .floating-badge-2 {
+            bottom: 30px;
+            left: -30px;
+            animation: float2 5s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translateY(0) rotate(2deg); }
+            50% { transform: translateY(-8px) rotate(-2deg); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease 1.5s both;
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-arrow::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 2px;
+            animation: scrollDown 2s infinite;
+        }
+
+        @keyframes scrollDown {
+            0% { top: 8px; opacity: 1; }
+            100% { top: 25px; opacity: 0; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        section {
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(227, 30, 36, 0.1);
+            border: 1px solid rgba(227, 30, 36, 0.3);
+            color: #ff6b6b;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .section-desc {
+            font-size: 16px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            background: linear-gradient(to bottom, #0a0a0f, #050508);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(227, 30, 36, 0.08), transparent 70%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-text {
+            font-size: 16px;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 20px;
+        }
+
+        .about-features {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .about-feature:hover {
+            border-color: rgba(227, 30, 36, 0.3);
+            background: rgba(227, 30, 36, 0.05);
+            transform: translateX(5px);
+        }
+
+        .about-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(227, 30, 36, 0.1);
+            border: 1px solid rgba(227, 30, 36, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .about-feature-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .about-feature-text {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-image-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-image-placeholder {
+            height: 350px;
+            background: linear-gradient(135deg, #1a1a2e, #12121f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-placeholder::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, var(--card-bg), transparent);
+        }
+
+        .about-image-info {
+            padding: 25px;
+        }
+
+        .about-image-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .about-image-desc {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* ===== PROFESSIONS SECTION ===== */
+        .professions {
+            background: var(--darker);
+            position: relative;
+        }
+
+        .professions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .profession-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .profession-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-red);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .profession-card::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(227, 30, 36, 0.08), transparent 70%);
+            transition: all 0.4s ease;
+        }
+
+        .profession-card:hover {
+            border-color: rgba(227, 30, 36, 0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(227, 30, 36, 0.1);
+        }
+
+        .profession-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .profession-card:hover::after {
+            bottom: -50px;
+            right: -50px;
+        }
+
+        .profession-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(227, 30, 36, 0.1);
+            border: 1px solid rgba(227, 30, 36, 0.2);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profession-number {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 60px;
+            font-weight: 900;
+            color: rgba(255,255,255,0.03);
+            line-height: 1;
+        }
+
+        .profession-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profession-subtitle {
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profession-desc {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profession-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profession-tag {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .profession-card:hover .profession-tag {
+            border-color: rgba(227, 30, 36, 0.2);
+            color: rgba(255,255,255,0.8);
+        }
+
+        .profession-salary {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            z-index: 1;
+        }
+
+        .profession-salary-amount {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .profession-salary-label {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* ===== WORKPLACES ===== */
+        .workplaces {
+            background: linear-gradient(to bottom, #050508, #0a0a0f);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workplaces-tabs {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .workplace-tab {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--gray);
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .workplace-tab.active,
+        .workplace-tab:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 5px 20px rgba(227, 30, 36, 0.3);
+        }
+
+        .workplace-content {
+            display: none;
+        }
+
+        .workplace-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .workplace-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .workplace-info {
+            padding: 40px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+        }
+
+        .workplace-icon-big {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .workplace-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .workplace-desc {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .workplace-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .workplace-detail {
+            padding: 15px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+        }
+
+        .workplace-detail-label {
+            font-size: 10px;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .workplace-detail-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .workplace-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .workplace-feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .workplace-feature-item:hover {
+            border-color: rgba(227, 30, 36, 0.3);
+        }
+
+        .workplace-feature-num {
+            width: 35px;
+            height: 35px;
+            background: var(--gradient-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .workplace-feature-text strong {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .workplace-feature-text p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* ===== RZD SECTION ===== */
+        .rzd-section {
+            background: var(--darker);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rzd-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 10% 50%, rgba(227, 30, 36, 0.08), transparent 50%),
+                radial-gradient(ellipse at 90% 50%, rgba(245, 166, 35, 0.05), transparent 50%);
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .partner-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partner-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-red);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-color: rgba(227, 30, 36, 0.3);
+        }
+
+        .partner-card:hover::before {
+            opacity: 0.03;
+        }
+
+        .partner-logo-area {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .partner-logo-area img {
+            max-height: 60px;
+            max-width: 180px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .partner-card:hover .partner-logo-area img {
+            opacity: 1;
+        }
+
+        .partner-logo-placeholder {
+            font-size: 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .partner-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .partner-desc {
+            font-size: 12px;
+            color: var(--gray);
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== CAREER PATH ===== */
+        .career {
+            background: linear-gradient(to bottom, #0a0a0f, #050508);
+            position: relative;
+        }
+
+        .career-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .career-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+            transform: translateX(-50%);
+        }
+
+        .career-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .career-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .career-step-content {
+            flex: 1;
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .career-step:nth-child(odd) .career-step-content {
+            text-align: right;
+        }
+
+        .career-step-content:hover {
+            border-color: rgba(227, 30, 36, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .career-step-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 900;
+            box-shadow: 0 0 30px rgba(227, 30, 36, 0.5);
+            z-index: 2;
+            top: 30px;
+        }
+
+        .career-step-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .career-step-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .career-step-period {
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .career-step-desc {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .career-spacer {
+            flex: 1;
+        }
+
+        /* ===== SALARY SECTION ===== */
+        .salary {
+            background: var(--darker);
+            position: relative;
+        }
+
+        .salary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .salary-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .salary-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-red);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .salary-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(227, 30, 36, 0.3);
+        }
+
+        .salary-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .salary-card.featured {
+            background: linear-gradient(135deg, rgba(227, 30, 36, 0.1), rgba(227, 30, 36, 0.05));
+            border-color: rgba(227, 30, 36, 0.3);
+        }
+
+        .salary-card.featured::after {
+            transform: scaleX(1);
+        }
+
+        .salary-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .salary-role {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .salary-level {
+            font-size: 11px;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .salary-amount {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .salary-period {
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .salary-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .salary-benefit {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .salary-benefit i {
+            color: var(--primary);
+            width: 12px;
+        }
+
+        /* ===== SKILLS SECTION ===== */
+        .skills {
+            background: linear-gradient(to bottom, #050508, #0a0a0f);
+        }
+
+        .skills-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .skills-group {
+            margin-bottom: 40px;
+        }
+
+        .skills-group-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skills-group-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .skill-item {
+            margin-bottom: 18px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .skill-name {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .skill-percent {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: var(--gradient-red);
+            border-radius: 3px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .requirement-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 14px;
+            padding: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .requirement-item:hover {
+            border-color: rgba(227, 30, 36, 0.3);
+        }
+
+        .requirement-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .requirement-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .requirement-desc {
+            font-size: 11px;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        /* ===== PROSPECTS SECTION ===== */
+        .prospects {
+            background: var(--darker);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prospects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .prospect-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.4s ease;
+        }
+
+        .prospect-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(227, 30, 36, 0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .prospect-icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .prospect-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .prospect-desc {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .prospect-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .prospect-metric {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .prospect-metric-bar {
+            flex: 1;
+            height: 3px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 2px;
+            margin: 0 12px;
+        }
+
+        .prospect-metric-fill {
+            height: 100%;
+            background: var(--gradient-red);
+            border-radius: 2px;
+        }
+
+        .prospect-metric-value {
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* ===== NUMBERS SECTION ===== */
+        .numbers {
+            background: linear-gradient(135deg, #1a0508, #0a0a0f, #080815);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .numbers::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e31e24' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .number-item {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .number-item:hover {
+            background: rgba(227, 30, 36, 0.05);
+            border-color: rgba(227, 30, 36, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .number-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 52px;
+            font-weight: 900;
+            background: var(--gradient-red);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .number-suffix {
+            font-size: 30px;
+        }
+
+        .number-label {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+
+        .number-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        /* ===== FAQ SECTION ===== */
+        .faq {
+            background: linear-gradient(to bottom, #0a0a0f, #050508);
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .faq-item.open {
+            border-color: rgba(227, 30, 36, 0.3);
+        }
+
+        .faq-question {
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--primary);
+        }
+
+        .faq-icon {
+            width: 30px;
+            height: 30px;
+            background: rgba(227, 30, 36, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.open .faq-icon {
+            background: var(--primary);
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .faq-answer-content {
+            padding: 0 30px 22px;
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta {
+            background: linear-gradient(135deg, #1a0508, #080815);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(227, 30, 36, 0.15), transparent 70%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-icon {
+            font-size: 60px;
+            margin-bottom: 25px;
+            animation: trainBounce 3s ease-in-out infinite;
+        }
+
+        .cta-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .cta-desc {
+            font-size: 16px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--darker);
+            border-top: 1px solid rgba(255,255,255,0.04);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand-desc {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social {
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-col-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            width: 15px;
+            font-size: 11px;
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.04);
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .footer-copyright span {
+            color: var(--primary);
+        }
+
+        .footer-rzd {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-rzd-text {
+            font-size: 11px;
+            color: var(--gray);
+            text-align: right;
+        }
+
+        /* ===== MOBILE NAV ===== */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100vh;
+            background: rgba(5, 5, 8, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            padding: 80px 40px;
+            transition: right 0.4s ease;
+            border-left: 1px solid rgba(227, 30, 36, 0.2);
+        }
+
+        .mobile-nav.open {
+            right: 0;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            padding: 15px 0;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 998;
+        }
+
+        .overlay.open {
+            display: block;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1100px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workplace-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .career-timeline::before {
+                left: 25px;
+            }
+
+            .career-step {
+                flex-direction: row !important;
+                padding-left: 70px;
+            }
+
+            .career-step-number {
+                left: 0;
+                transform: none;
+            }
+
+            .career-step:nth-child(odd) .career-step-content {
+                text-align: left;
+            }
+
+            .career-spacer {
+                display: none;
+            }
+
+            .numbers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .prospects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .partners-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .skills-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .mobile-nav {
+                display: block;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .professions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .prospects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .partners-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .numbers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .salary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workplaces-tabs {
+                gap: 10px;
+            }
+
+            .workplace-tab {
+                padding: 10px 16px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-content">
+        <div class="loader-train">🚂</div>
+        <div class="loader-bar">
+            <div class="loader-bar-fill"></div>
+        </div>
+        <div class="loader-text">Загрузка...</div>
+    </div>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeMobileNav()"></div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+    <ul class="mobile-nav-links">
+        <li><a href="#about" onclick="closeMobileNav()">О специальности</a></li>
+        <li><a href="#professions" onclick="closeMobileNav()">Профессии</a></li>
+        <li><a href="#workplaces" onclick="closeMobileNav()">Места работы</a></li>
+        <li><a href="#career" onclick="closeMobileNav()">Карьера</a></li>
+        <li><a href="#salary" onclick="closeMobileNav()">Зарплата</a></li>
+        <li><a href="#prospects" onclick="closeMobileNav()">Перспективы</a></li>
+        <li><a href="#faq" onclick="closeMobileNav()">Вопросы</a></li>
+    </ul>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+    <div class="nav-container">
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-icon">ЭПС</div>
+            <div>
+                <div class="nav-logo-text">Электро<span>Подвижной</span>Состав</div>
+                <span class="nav-logo-sub">Профессия будущего</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about">О специальности</a></li>
+            <li><a href="#professions">Профессии</a></li>
+            <li><a href="#workplaces">Места работы</a></li>
+            <li><a href="#career">Карьера</a></li>
+            <li><a href="#salary">Зарплата</a></li>
+            <li><a href="#prospects">Перспективы</a></li>
+            <li><a href="#faq" class="nav-cta">FAQ</a></li>
+        </ul>
+        <div class="burger" id="burger" onclick="toggleMobileNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-particles" id="particles"></div>
+    
+    <div class="hero-content">
+        <div class="hero-text">
+            <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                Специальность 23.02.06
+            </div>
+            <h1 class="hero-title">
+                <span>Электроподвижной</span>
+                <span class="line-red">Состав</span>
+                <span class="line-accent">— твоя сила</span>
+            </h1>
+            <p class="hero-description">
+                Управляй многотонными машинами, обеспечивай движение миллионов людей. 
+                Профессия машиниста — это престиж, стабильность и отличная зарплата 
+                в одной из крупнейших компаний России — ОАО «РЖД».
+            </p>
+            <div class="hero-buttons">
+                <a href="#professions" class="btn-primary">
+                    <i class="fas fa-train"></i>
+                    Узнать профессии
+                </a>
+                <a href="#career" class="btn-secondary">
+                    <i class="fas fa-route"></i>
+                    Карьерный путь
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">1 млн+</div>
+                    <div class="hero-stat-label">работников РЖД</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">85 000+</div>
+                    <div class="hero-stat-label">локомотивов</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">≈80к</div>
+                    <div class="hero-stat-label">средняя зарплата</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="floating-badge floating-badge-1">
+                <i class="fas fa-shield-alt" style="color: var(--accent)"></i>
+                Гарантия трудоустройства
+            </div>
+            <div class="hero-train-card">
+                <span class="train-emoji-big">🚄</span>
+                <div class="train-info-grid">
+                    <div class="train-info-item">
+                        <div class="train-info-item-icon">⚡</div>
+                        <div class="train-info-item-label">Тип</div>
+                        <div class="train-info-item-value">Электровоз</div>
+                    </div>
+                    <div class="train-info-item">
+                        <div class="train-info-item-icon">🛢️</div>
+                        <div class="train-info-item-label">Тип</div>
+                        <div class="train-info-item-value">Тепловоз</div>
+                    </div>
+                    <div class="train-info-item">
+                        <div class="train-info-item-icon">🏭</div>
+                        <div class="train-info-item-label">Работодатель</div>
+                        <div class="train-info-item-value">РЖД / СЛД</div>
+                    </div>
+                    <div class="train-info-item">
+                        <div class="train-info-item-icon">📚</div>
+                        <div class="train-info-item-label">Обучение</div>
+                        <div class="train-info-item-value">3 года 10 мес</div>
+                    </div>
+                </div>
+            </div>
+            <div class="floating-badge floating-badge-2">
+                <i class="fas fa-ruble-sign" style="color: #4CAF50"></i>
+                Зарплата от 60 000 ₽
+            </div>
+        </div>
+    </div>
+    
+    <div class="scroll-indicator">
+        <div class="scroll-arrow"></div>
+        Прокрути вниз
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-content animate-on-scroll">
+                <div class="section-tag">О специальности</div>
+                <h2 class="section-title">Что такое <span>ЭПС?</span></h2>
+                <p class="about-text">
+                    <strong>Специальность 23.02.06 «Техническое обслуживание и ремонт электроподвижного состава»</strong> — это среднее профессиональное образование, которое открывает двери в мир железнодорожной отрасли.
+                </p>
+                <p class="about-text">
+                    Выпускники обладают глубокими знаниями в области электротехники, механики, автоматики и управления локомотивами. Специальность охватывает как эксплуатацию, так и ремонт всех видов электрического и тепловозного подвижного состава.
+                </p>
+                <p class="about-text">
+                    ОАО «РЖД» — второй по величине работодатель в России. Железная дорога никогда не остановится, а значит, специалисты ЭПС всегда будут востребованы.
+                </p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🎓</div>
+                        <div>
+                            <div class="about-feature-title">Срок обучения</div>
+                            <div class="about-feature-text">3 года 10 месяцев на базе 9 классов / 2 года 10 месяцев на базе 11 классов. Форма обучения — очная.</div>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">📋</div>
+                        <div>
+                            <div class="about-feature-title">Квалификация</div>
+                            <div class="about-feature-text">Техник. Выпускник получает диплом о среднем профессиональном образовании государственного образца.</div>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🔧</div>
+                        <div>
+                            <div class="about-feature-title">Практическая подготовка</div>
+                            <div class="about-feature-text">Значительная часть обучения — производственная практика на реальных предприятиях РЖД и партнёрских организациях.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual animate-on-scroll">
+                <div class="about-image-card">
+                    <div class="about-image-placeholder">🚂</div>
+                    <div class="about-image-info">
+                        <div class="about-image-title">Специальность 23.02.06</div>
+                        <div class="about-image-desc">Техническое обслуживание и ремонт подвижного состава железных дорог. Подготовка квалифицированных специалистов для нужд железнодорожного транспорта России.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROFESSIONS -->
+<section class="professions" id="professions">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Профессии</div>
+            <h2 class="section-title">Кем ты <span>станешь?</span></h2>
+            <p class="section-desc">Специальность ЭПС открывает путь к нескольким престижным профессиям железнодорожной отрасли</p>
+        </div>
+        <div class="professions-grid">
+            
+            <!-- Помощник машиниста электровоза -->
+            <div class="profession-card animate-on-scroll">
+                <div class="profession-number">01</div>
+                <div class="profession-icon">⚡</div>
+                <div class="profession-title">Помощник машиниста электровоза</div>
+                <div class="profession-subtitle">Стартовая позиция</div>
+                <div class="profession-desc">
+                    Правая рука машиниста. Контролирует техническое состояние локомотива в пути, следит за сигналами, ведёт рабочую документацию. Несёт ответственность за безопасность движения наравне с машинистом.
+                </div>
+                <div class="profession-tags">
+                    <span class="profession-tag">Электровоз</span>
+                    <span class="profession-tag">ВЛ80</span>
+                    <span class="profession-tag">2ЭС6</span>
+                    <span class="profession-tag">Безопасность</span>
+                </div>
+                <div class="profession-salary">
+                    <span>💰</span>
+                    <div>
+                        <div class="profession-salary-amount">от 55 000 ₽</div>
+                        <div class="profession-salary-label">в месяц + надбавки</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Помощник машиниста тепловоза -->
+            <div class="profession-card animate-on-scroll">
+                <div class="profession-number">02</div>
+                <div class="profession-icon">🛢️</div>
+                <div class="profession-title">Помощник машиниста тепловоза</div>
+                <div class="profession-subtitle">Стартовая позиция</div>
+                <div class="profession-desc">
+                    Работа с тепловозами серий ЧМЭ3, 2ТЭ116, ТЭМ18. Обслуживание дизельного двигателя, гидравлических и пневматических систем. Участвует в манёврах и поездках на тепловозной тяге.
+                </div>
+                <div class="profession-tags">
+                    <span class="profession-tag">Тепловоз</span>
+                    <span class="profession-tag">2ТЭ116</span>
+                    <span class="profession-tag">ЧМЭ3</span>
+                    <span class="profession-tag">Дизель</span>
+                </div>
+                <div class="profession-salary">
+                    <span>💰</span>
+                    <div>
+                        <div class="profession-salary-amount">от 52 000 ₽</div>
+                        <div class="profession-salary-label">в месяц + надбавки</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Слесарь -->
+            <div class="profession-card animate-on-scroll">
+                <div class="profession-number">03</div>
+                <div class="profession-icon">🔧</div>
+                <div class="profession-title">Слесарь по ремонту подвижного состава</div>
+                <div class="profession-subtitle">3 разряд • Рабочая специальность</div>
+                <div class="profession-desc">
+                    Техническое обслуживание и ремонт локомотивов: ТО-1, ТО-2, ТО-3, ТР-1, ТР-2, ТР-3. Работа с электрооборудованием, механическими узлами, тормозными системами. Востребован на всех предприятиях.
+                </div>
+                <div class="profession-tags">
+                    <span class="profession-tag">ТО-1</span>
+                    <span class="profession-tag">ТО-2</span>
+                    <span class="profession-tag">ТР-1</span>
+                    <span class="profession-tag">3 разряд</span>
+                </div>
+                <div class="profession-salary">
+                    <span>💰</span>
+                    <div>
+                        <div class="profession-salary-amount">от 45 000 ₽</div>
+                        <div class="profession-salary-label">в месяц (рост с разрядом)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Машинист электровоза -->
+            <div class="profession-card animate-on-scroll">
+                <div class="profession-number">04</div>
+                <div class="profession-icon">🚄</div>
+                <div class="profession-title">Машинист электровоза</div>
+                <div class="profession-subtitle">Высшая позиция</div>
+                <div class="profession-desc">
+                    Управляет электровозом при перевозке пассажиров и грузов. Полная ответственность за локомотив, груз и безопасность. Требует права управления локомотивом (удостоверение машиниста), медицинского допуска и стажа.
+                </div>
+                <div class="profession-tags">
+                    <span class="profession-tag">3ЭС5К</span>
+                    <span class="profession-tag">2ЭС6</span>
+                    <span class="profession-tag">ВЛ80</span>
+                    <span class="profession-tag">Пассажирское</span>
+                    <span class="profession-tag">Грузовое</span>
+                </div>
+                <div class="profession-salary">
+                    <span>💰</span>
+                    <div>
+                        <div class="profession-salary-amount">от 80 000 ₽</div>
+                        <div class="profession-salary-label">в месяц + 100% надбавки</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Машинист тепловоза -->
+            <div class="profession-card animate-on-scroll">
+                <div class="profession-number">05</div>
+                <div class="profession-icon">🚂</div>
+                <div class="profession-title">Машинист тепловоза</div>
+                <div class="profession-subtitle">Высшая позиция</div>
+                <div class="profession-desc">
+                    Работа на тепловозной тяге — манёвровая и поездная. Применяется в грузовом движении, на необорудованных контактным проводом участках и в депо. Особо ценен на удалённых и промышленных предприятиях.
+                </div>
+                <div class="profession-tags">
+                    <span class="profession-tag">2ТЭ25КМ</span>
+                    <span class="profession-tag">ТЭМ18</span>
+                    <span class="profession-tag">Маневровый</span>
+                    <span class="profession-tag">Грузовой</span>
+                </div>
+                <div class="profession-salary">
+                    <span>💰</span>
+                    <div>
+                        <div class="profession-salary-amount">от 75 000 ₽</div>
+                        <div class="profession-salary-label">в месяц + 100% надбавки</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Машинист-инструктор -->
+            <div class="profession-card animate-on-scroll">
+                <div class="profession-number">06</div>
+                <div class="profession-icon">👨‍🏫</div>
+                <div class="profession-title">Машинист-инструктор</div>
+                <div class="profession-subtitle">Карьерная вершина</div>
+                <div class="profession-desc">
+                    Элита профессии. Обучает и проверяет машинистов и их помощников, проводит технические занятия, разбирает разборы случаев. Назначается приказом из лучших машинистов с высшим стажем и безупречной репутацией.
+                </div>
+                <div class="profession-tags">
+                    <span class="profession-tag">Инструктаж</span>
+                    <span class="profession-tag">ТБ</span>
+                    <span class="profession-tag">Обучение</span>
+                    <span class="profession-tag">Контроль</span>
+                    <span class="profession-tag">Разборы</span>
+                </div>
+                <div class="profession-salary">
+                    <span>💰</span>
+                    <div>
+                        <div class="profession-salary-amount">от 110 000 ₽</div>
+                        <div class="profession-salary-label">в месяц + все льготы</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WORKPLACES -->
+<section class="workplaces" id="workplaces">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Места работы</div>
+            <h2 class="section-title">Где работают <span>специалисты ЭПС?</span></h2>
+            <p class="section-desc">Три основных типа предприятий принимают выпускников специальности</p>
+        </div>
+        
+        <div class="workplaces-tabs">
+            <button class="workplace-tab active" onclick="showWorkplace('lrz')">🏭 Лок. рем. заводы</button>
+            <button class="workplace-tab" onclick="showWorkplace('sld')">🔧 Сервисные депо</button>
+            <button class="workplace-tab" onclick="showWorkplace('eld')">🚄 Эксплуатационные депо</button>
+        </div>
+
+        <!-- ЛРЗ -->
+        <div class="workplace-content active" id="wp-lrz">
+            <div class="workplace-layout">
+                <div class="workplace-info">
+                    <span class="workplace-icon-big">🏭</span>
+                    <div class="workplace-name">Локомотиворемонтные заводы</div>
+                    <div class="workplace-desc">
+                        Крупнейшие промышленные предприятия, специализирующиеся на капитальном ремонте (КР) и модернизации локомотивов. Здесь локомотив разбирается «до болта» и собирается заново. В России работает целая сеть ЛРЗ под управлением АО «Желдорреммаш».
+                    </div>
+                    <div class="workplace-details">
+                        <div class="workplace-detail">
+                            <div class="workplace-detail-label">Компания</div>
+                            <div class="workplace-detail-value">АО «Желдорреммаш»</div>
+                        </div>
+                        <div class="workplace-detail">
+                            <div class="workplace-detail-label">Режим работы</div>
+                            <div class="workplace-detail-value">Посменный, 8–12 ч.</div>
+                        </div>
+                        <div class="workplace-detail">
+                            <div class="workplace-detail-label">Количество заводов</div>
+                            <div class="workplace-detail-value">17 в России</div>
+                        </div>
+                        <div class="workplace-detail">
+                            <div class="workplace-detail-label">Тип ремонта</div>
+                            <div class="workplace-detail-value">КР-1, КР-2, КМ</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="workplace-features">
+                    <div class="workplace-feature-item">
+                        <div class="workplace-feature-num">1</div>
+                        <div class="workplace-feature-text">
+                            <strong>Капитальный ремонт KP-1 и КР-2</strong>
+                            <p>Полная разборка и восстановление всех узлов и агрегатов локомотива</p>
+                        </div>
+                    </div>
+                    <div class="workplace-feature-item">
+                        <div class="workplace-feature-num">2</div>
+                        <div class="workplace-feature-text">
+                            <strong>Модернизация локомотивов</strong>
+                            <p>Установка современного оборудования, систем безопасности и управления</p>
+                        </div>
+                    </div>
+                    <div class="workplace-feature-item">
+                        <div class="workplace-feature-num">3</div>
+                        <div class="workplace-feature-text">
+                            <strong>Испытательные стенды</strong>
+                            <p>Проверка всех систем на специализированном оборудовании после ремонта</div>
+                    </div>
+                    <div class="workplace-feature-item">
+                        <div class="workplace-feature-num">4</div>
+                        <div class="workplace-feature-text">
+                            <strong>Стабильная занятость</strong>
+                            <p>Предприятия гособоронзаказа, социальный пакет, жилищные программы</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СЛД -->
+        <div class="workplace-content" id="wp-sld">
+            <div class="workplace-layout">
+                <div class="workplace-info">
+                    <span class="workplace-icon-big">🔧</span>
+                    <div class="workplace-name">Сервисные локомотивные депо (СЛД)</div>
+                    <div class="workplace-desc">
+                        Предприятия, выполняющие текущий ремонт (ТР-1, ТР-2, ТР-3) и техническое обслуживание (ТО-2, ТО-3) локомотивов. Работают по сервисным контрактам с РЖД. Основной оператор — АО «СТМ-Сервис» и другие сервисные компании.
+                    </div>
+                    <div class="workplace-details">
+                        <div class="workplace-detail">
+                            <div class="workplace-detail-label">Компания</div>
+                            <div class="workplace-detail-value">АО «СТМ-Сервис»</div>
+                        </div>
+                        <div class="workplace-detail">
+                            <div class="workplace-detail-label">Режим работы</div>
+                            <div class="workplace-detail-value">2/2, 3/3, 4/4</div>
+                        </div>
+                        <div class="workplace-detail">
+                            <div class="workplace-detail-label">Виды ТО/ТР</div>
+                            <div class="workplace-detail-value">ТО-2 до ТР-3</div>
+                        </div>
+                        <div class="workplace-detail">
+                            <div class="workplace-detail-label">Присутствие в РФ</div>
+                            <div class="workplace-detail-value">Вся сеть РЖД</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="workplace-features">
+                    <div class="workplace-feature-item">
+                        <div class="workplace-feature-num">1</div>
+                        <div class="workplace-feature-text">
+                            <strong>ТО-2 и ТО-3 — быстрые осмотры</strong>
+                            <p>Плановые осмотры между поездками, проверка тормозов, электрики, экипажа</p>
+                        </div>
+                    </div>
+                    <div class="workplace-feature-item">
+                        <div class="workplace-feature-num">2</div>
+                        <div class="workplace-feature-text">
+                            <strong>Текущие ремонты ТР-1, ТР-2, ТР-3</strong>
+                            <p>Плановые ремонты по пробегу, замена изношенных деталей и узлов</p>
+                        </div>
+                    </div>
+                    <div class="workplace-feature-item">
+                        <div class="workplace-feature-num">3</div>
+                        <div class="workplace-feature-text">
+                            <strong>Диагностика и мониторинг</strong>
+                            <p>Использование современных диагностических комплексов и АСУ ТП</p>
+                        </div>
+                    </div>
+                    <div class="workplace-feature-item">
+                        <div class="workplace-feature-num">4</div>
+                        <div class="workplace-feature-text">
+                            <strong>Гарантированные выплаты</strong>
+                            <p>Контрактная система, чёткий расчёт зарплаты, официальное трудоустройство</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЭЛД -->
+        <div class="workplace-content" id="wp-eld">
+            <div class="workplace-layout">
+                <div class="workplace-info">
+                    <span class="workplace-icon-big">🚄</span>
+                    <div class="workplace-name">Эксплуатационные локомотивные депо (ЭЛД)</div>
+                    <div class="workplace-desc">
+                        Основное место работы машинистов и их помощников. Здесь локомотивы базируются, проходят ТО-1, выполняется подготовка к рейсам. Под управлением Дирекции тяги ОАО «РЖД». Расположены по всей сети железных дорог России.
+                    </div>
+                    <div class="workplace-details">
+                        <div class="workplace-detail">
+                            <div class="workplace-detail-label">Компания</div>
+                            <div class="workplace-detail-value">ОАО «РЖД», Дир. тяги</div>
+                        </div>
+                        <div class="workplace-detail">
+                            <div class="workplace-detail-label">Режим работы</div>
+                            <div class="workplace-detail-value">Поездки, вахта</div>
+                        </div>
+                        <div class="workplace-detail">
+                            <div class="workplace-detail-label">Движение</div>
+                            <div class="workplace-detail-value">Грузовое / Пасс.</div>
+                        </div>
+                        <div class="workplace-detail">
+                            <div class="workplace-detail-label">Колич. депо в РФ</div>
+                            <div class="workplace-detail-value">Более 500</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="workplace-features">
+                    <div class="workplace-feature-item">
+                        <div class="workplace-feature-num">1</div>
+                        <div class="workplace-feature-text">
+                            <strong>Управление локомотивом в рейсах</strong>
+                            <p>Грузовые, пассажирские и пригородные перевозки по назначенным участкам</p>
+                        </div>
+                    </div>
+                    <div class="workplace-feature-item">
+                        <div class="workplace-feature-num">2</div>
+                        <div class="workplace-feature-text">
+                            <strong>ТО-1 — приёмка и сдача</strong>
+                            <p>Каждый экипаж выполняет технический осмотр до и после поездки</p>
+                        </div>
+                    </div>
+                    <div class="workplace-feature-item">
+                        <div class="workplace-feature-num">3</div>
+                        <div class="workplace-feature-text">
+                            <strong>Льготы и социальный пакет РЖД</strong>
+                            <p>Бесплатный проезд, ДМС, форменная одежда, пенсионная программа</p>
+                        </div>
+                    </div>
+                    <div class="workplace-feature-item">
+                        <div class="workplace-feature-num">4</div>
+                        <div class="workplace-feature-text">
+                            <strong>Путь к машинисту-инструктору</strong>
+                            <p>Именно здесь растут лучшие специалисты — от помощника до инструктора</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PARTNERS / RZD -->
+<section class="rzd-section" id="rzd">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Работодатели</div>
+            <h2 class="section-title">Крупнейшие <span>компании отрасли</span></h2>
+            <p class="section-desc">Выпускники ЭПС работают в ведущих предприятиях железнодорожного комплекса России</p>
+        </div>
+        
+        <div class="partners-grid">
+            <!-- РЖД -->
+            <div class="partner-card animate-on-scroll">
+                <div class="partner-logo-area">
+                    <!-- 
+                        ЛОГОТИП РЖД:
+                        1. Перейди на сайт: https://www.rzd.ru/
+                        2. Скачай официальный логотип РЖД
+                        3. Сохрани файл как: rzd-logo.png
+                        4. Помести файл в папку с index.html
+                        5. Раскомментируй строку ниже и удали placeholder
+                    -->
+                    <img src="rzd-logo.png" alt="РЖД">
+                </div>
+                <div class="partner-name">ОАО «Российские железные дороги»</div>
+                <div class="partner-desc">Главный работодатель отрасли. 2-я по величине транспортная компания мира. Более 1 миллиона сотрудников.</div>
+            </div>
+
+            <!-- Желдорреммаш -->
+            <div class="partner-card animate-on-scroll">
+                <div class="partner-logo-area">
+                    <!-- 
+                        ЛОГОТИП ЖЕЛДОРРЕММАШ:
+                        1. Перейди: https://www.zdrm.ru/
+                        2. Скачай логотип компании
+                        3. Сохрани как: zdrm-logo.png
+                        4. Помести в папку с index.html
+                    -->
+                    <img src="zdrm-logo.png" alt="Желдорреммаш">
+                </div>
+                <div class="partner-name">АО «Желдорреммаш»</div>
+                <div class="partner-desc">Ведущая компания по капитальному ремонту локомотивов. 17 заводов по всей России. Дочернее общество РЖД.</div>
+            </div>
+
+            <!-- СТМ-Сервис -->
+            <div class="partner-card animate-on-scroll">
+                <div class="partner-logo-area">
+                    <!-- 
+                        ЛОГОТИП СТМ-СЕРВИС:
+                        1. Перейди: https://stm-service.ru/
+                        2. Скачай логотип
+                        3. Сохрани как: stm-logo.png
+                        4. Помести в папку с index.html
+                    -->
+                    <img src="stm-logo.png" alt="СТМ-Сервис">
+                </div>
+                <div class="partner-name">АО «СТМ-Сервис»</div>
+                <div class="partner-desc">Крупнейшая сервисная компания по обслуживанию локомотивов. Присутствие на всей сети железных дорог РФ.</div>
+            </div>
+
+            <!-- Уральские локомотивы -->
+            <div class="partner-card animate-on-scroll">
+                <div class="partner-logo-area">
+                    <!-- 
+                        ЛОГОТИП УРАЛЬСКИХ ЛОКОМОТИВОВ:
+                        1. Перейди: https://uloc.ru/
+                        2. Скачай логотип
+                        3. Сохрани как: uloc-logo.png
+                    -->
+                    <img src="uloc-logo.png" alt="Уральские локомотивы">
+                </div>
+                <div class="partner-name">ООО «Уральские локомотивы»</div>
+                <div class="partner-desc">Производство современных электровозов серии 2ЭС6 и «Ласточка». Высокотехнологичное производство в Верхней Пышме.</div>
+            </div>
+
+            <!-- Трансмашхолдинг -->
+            <div class="partner-card animate-on-scroll">
+                <div class="partner-logo-area">
+                    <!-- 
+                        ЛОГОТИП ТМХ:
+                        1. Перейди: https://tmh.ru/
+                        2. Скачай логотип
+                        3. Сохрани как: tmh-logo.png
+                    -->
+                    <img src="tmh-logo.png" alt="ТМХ">
+                </div>
+                <div class="partner-name">АО «Трансмашхолдинг»</div>
+                <div class="partner-desc">Крупнейший производитель железнодорожного транспорта. Выпуск тепловозов, электровозов, вагонов и метро.</div>
+            </div>
+
+            <!-- Дирекция тяги -->
+            <div class="partner-card animate-on-scroll">
+                <div class="partner-logo-area">
+                    <div class="partner-logo-placeholder" style="font-size:22px;">ЦТ</div>
+                </div>
+                <div class="partner-name">Дирекция тяги ОАО «РЖД»</div>
+                <div class="partner-desc">Управление эксплуатационными депо. Обеспечивает движение поездов по всей сети. Более 500 депо по России.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CAREER PATH -->
+<section class="career" id="career">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Карьерный путь</div>
+            <h2 class="section-title">Путь от <span>студента до инструктора</span></h2>
+            <p class="section-desc">Чёткая карьерная лестница с понятными шагами и реальными сроками</p>
+        </div>
+        
+        <div class="career-timeline">
+            <div class="career-step animate-on-scroll">
+                <div class="career-step-content">
+                    <div class="career-step-icon">🎓</div>
+                    <div class="career-step-title">Поступление в колледж</div>
+                    <div class="career-step-period">Год 1</div>
+                    <div class="career-step-desc">Сдача вступительных испытаний или зачисление по конкурсу аттестатов. Начало изучения теоретической базы: физика, математика, черчение, основы электротехники.</div>
+                </div>
+                <div class="career-spacer"></div>
+                <div class="career-step-number">1</div>
+            </div>
+
+            <div class="career-step animate-on-scroll">
+                <div class="career-spacer"></div>
+                <div class="career-step-number">2</div>
+                <div class="career-step-content">
+                    <div class="career-step-icon">📚</div>
+                    <div class="career-step-title">Обучение и практика</div>
+                    <div class="career-step-period">Год 1–3</div>
+                    <div class="career-step-desc">Изучение конструкции локомотивов, систем управления, ПТЭ, ИДП, правил охраны труда. Практика в учебных мастерских и на предприятиях-партнёрах. Получение 3-го разряда слесаря.</div>
+                </div>
+            </div>
+
+            <div class="career-step animate-on-scroll">
+                <div class="career-step-content">
+                    <div class="career-step-icon">📜</div>
+                    <div class="career-step-title">Получение диплома</div>
+                    <div class="career-step-period">Год 4</div>
+                    <div class="career-step-desc">Защита дипломного проекта. Государственная итоговая аттестация. Получение диплома техника и свидетельства о профессии «Помощник машиниста».</div>
+                </div>
+                <div class="career-spacer"></div>
+                <div class="career-step-number">3</div>
+            </div>
+
+            <div class="career-step animate-on-scroll">
+                <div class="career-spacer"></div>
+                <div class="career-step-number">4</div>
+                <div class="career-step-content">
+                    <div class="career-step-icon">🚂</div>
+                    <div class="career-step-title">Помощник машиниста</div>
+                    <div class="career-step-period">Год 4–7</div>
+                    <div class="career-step-desc">Первое место работы. Накопление практического опыта, изучение участка, обкатка на реальном локомотиве. Сдача экзаменов на право управления локомотивом. Минимальный стаж 3 года.</div>
+                </div>
+            </div>
+
+            <div class="career-step animate-on-scroll">
+                <div class="career-step-content">
+                    <div class="career-step-icon">🚄</div>
+                    <div class="career-step-title">Машинист</div>
+                    <div class="career-step-period">Год 7–20</div>
+                    <div class="career-step-desc">Самостоятельное управление локомотивом. Повышение класса (3→2→1). Рост зарплаты с каждым классом. Участие в особо ответственных поездках. Возможность работать на разных типах тяги.</div>
+                </div>
+                <div class="career-spacer"></div>
+                <div class="career-step-number">5</div>
+            </div>
+
+            <div class="career-step animate-on-scroll">
+                <div class="career-spacer"></div>
+                <div class="career-step-number">6</div>
+                <div class="career-step-content">
+                    <div class="career-step-icon">👨‍🏫</div>
+                    <div class="career-step-title">Машинист-инструктор</div>
+                    <div class="career-step-period">Год 15+</div>
+                    <div class="career-step-desc">Вершина карьеры в профессии. Обучение, проверка и аттестация локомотивных бригад. Разбор случаев, профилактика нарушений. Высочайший авторитет и уважение в коллективе.</div>
+                </div>
+            </div>
+
+            <div class="career-step animate-on-scroll">
+                <div class="career-step-content">
+                    <div class="career-step-icon">👔</div>
+                    <div class="career-step-title">Руководство / ВУЗ</div>
+                    <div class="career-step-period">Параллельно</div>
+                    <div class="career-step-desc">Альтернативный путь: поступление в железнодорожный университет (РГУПС, МИИТ/РУТ, ПГУПС и др.) для получения высшего образования. Карьера в управлении депо, службе тяги или проектировании.</div>
+                </div>
+                <div class="career-spacer"></div>
+                <div class="career-step-number">★</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SALARY -->
+<section class="salary" id="salary">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Заработная плата</div>
+            <h2 class="section-title">Сколько <span>зарабатывают?</span></h2>
+            <p class="section-desc">Реальные данные по зарплатам специалистов ЭПС в России (2024–2025)</p>
+        </div>
+        <div class="salary-grid">
+            <div class="salary-card animate-on-scroll">
+                <div class="salary-icon">🔧</div>
+                <div class="salary-role">Слесарь 3 разряда</div>
+                <div class="salary-level">Начало карьеры</div>
+                <div class="salary-amount">45 000</div>
+                <div class="salary-period">рублей в месяц</div>
+                <div class="salary-benefits">
+                    <div class="salary-benefit"><i class="fas fa-check"></i> Официальное трудоустройство</div>
+                    <div class="salary-benefit"><i class="fas fa-check"></i> Рост с повышением разряда</div>
+                    <div class="salary-benefit"><i class="fas fa-check"></i> Ночные и праздничные надбавки</div>
+                </div>
+            </div>
+            <div class="salary-card animate-on-scroll">
+                <div class="salary-icon">⚡</div>
+                <div class="salary-role">Помощник машиниста</div>
+                <div class="salary-level">Электровоз / тепловоз</div>
+                <div class="salary-amount">55 000</div>
+                <div class="salary-period">рублей в месяц</div>
+                <div class="salary-benefits">
+                    <div class="salary-benefit"><i class="fas fa-check"></i> Надбавка за поездки</div>
+                    <div class="salary-benefit"><i class="fas fa-check"></i> Суточные в рейсах</div>
+                    <div class="salary-benefit"><i class="fas fa-check"></i> Бесплатный проезд РЖД</div>
+                </div>
+            </div>
+            <div class="salary-card featured animate-on-scroll">
+                <div class="salary-icon">🚄</div>
+                <div class="salary-role">Машинист 3–1 класса</div>
+                <div class="salary-level">Топ позиция</div>
+                <div class="salary-amount">80 000+</div>
+                <div class="salary-period">рублей в месяц</div>
+                <div class="salary-benefits">
+                    <div class="salary-benefit"><i class="fas fa-check"></i> До 150 000 р. с переработками</div>
+                    <div class="salary-benefit"><i class="fas fa-check"></i> Классный коэффициент +50%</div>
+                    <div class="salary-benefit"><i class="fas fa-check"></i> Полный соцпакет РЖД</div>
+                    <div class="salary-benefit"><i class="fas fa-check"></i> Ранняя пенсия (55 лет)</div>
+                </div>
+            </div>
+            <div class="salary-card animate-on-scroll">
+                <div class="salary-icon">👨‍🏫</div>
+                <div class="salary-role">Машинист-инструктор</div>
+                <div class="salary-level">Карьерная вершина</div>
+                <div class="salary-amount">110 000+</div>
+                <div class="salary-period">рублей в месяц</div>
+                <div class="salary-benefits">
+                    <div class="salary-benefit"><i class="fas fa-check"></i> Высший оклад в депо</div>
+                    <div class="salary-benefit"><i class="fas fa-check"></i> Премиальные выплаты</div>
+                    <div class="salary-benefit"><i class="fas fa-check"></i> Все льготы + надбавки за стаж</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Льготы РЖД -->
+        <div style="margin-top:50px; padding:40px; background:var(--card-bg); border:1px solid var(--card-border); border-radius:24px;" class="animate-on-scroll">
+            <h3 style="font-family:'Montserrat',sans-serif; font-size:22px; font-weight:800; margin-bottom:30px; text-align:center;">🎁 Льготы и преимущества работы в РЖД</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px;">
+                <div style="padding:20px; background:rgba(255,255,255,0.02); border-radius:14px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+                    <div style="font-size:30px; margin-bottom:10px;">🚆</div>
+                    <div style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:14px; margin-bottom:5px;">Бесплатный проезд</div>
+                    <div style="font-size:12px; color:var(--gray);">По всей сети РЖД для работника и членов семьи</div>
+                </div>
+                <div style="padding:20px; background:rgba(255,255,255,0.02); border-radius:14px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+                    <div style="font-size:30px; margin-bottom:10px;">🏥</div>
+                    <div style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:14px; margin-bottom:5px;">ДМС</div>
+                    <div style="font-size:12px; color:var(--gray);">Добровольное медицинское страхование</div>
+                </div>
+                <div style="padding:20px; background:rgba(255,255,255,0.02); border-radius:14px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+                    <div style="font-size:30px; margin-bottom:10px;">🏠</div>
+                    <div style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:14px; margin-bottom:5px;">Жилищная программа</div>
+                    <div style="font-size:12px; color:var(--gray);">Ипотека со сниженной ставкой, служебное жильё</div>
+                </div>
+                <div style="padding:20px; background:rgba(255,255,255,0.02); border-radius:14px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+                    <div style="font-size:30px; margin-bottom:10px;">👴</div>
+                    <div style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:14px; margin-bottom:5px;">Ранняя пенсия</div>
+                    <div style="font-size:12px; color:var(--gray);">Льготный выход на пенсию в 55/50 лет</div>
+                </div>
+                <div style="padding:20px; background:rgba(255,255,255,0.02); border-radius:14px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+                    <div style="font-size:30px; margin-bottom:10px;">👕</div>
+                    <div style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:14px; margin-bottom:5px;">Форменная одежда</div>
+                    <div style="font-size:12px; color:var(--gray);">Бесплатное обеспечение спецодеждой и инструментом</div>
+                </div>
+                <div style="padding:20px; background:rgba(255,255,255,0.02); border-radius:14px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+                    <div style="font-size:30px; margin-bottom:10px;">🎄</div>
+                    <div style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:14px; margin-bottom:5px;">Путёвки и отдых</div>
+                    <div style="font-size:12px; color:var(--gray);">Санатории, детские лагеря, корпоративные скидки</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Компетенции</div>
+            <h2 class="section-title">Что ты <span>научишься делать?</span></h2>
+            <p class="section-desc">Комплекс знаний и навыков, которые даёт специальность ЭПС</p>
+        </div>
+        <div class="skills-layout">
+            <div>
+                <div class="skills-group">
+                    <div class="skills-group-title">⚡ Электротехника</div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Силовые цепи локомотивов</span>
+                            <span class="skill-percent">95%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Цепи управления и автоматика</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Электрические машины</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+                    </div>
+                </div>
+                <div class="skills-group">
+                    <div class="skills-group-title">🔩 Механика и конструкция</div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Тележки и колёсные пары</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Тормозные системы</span>
+                            <span class="skill-percent">95%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Пневматика и гидравлика</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+                    </div>
+                </div>
+                <div class="skills-group">
+                    <div class="skills-group-title">📜 Нормативная база</div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">ПТЭ (Правила тех. эксплуатации)</span>
+                            <span class="skill-percent">100%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="100"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">ИДП (Инструкция движения)</span>
+                            <span class="skill-percent">100%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="100"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Охрана труда и ТБ</span>
+                            <span class="skill-percent">100%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" data-width="100"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 style="font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; margin-bottom:25px;">📋 Требования для поступления</h3>
+                <div class="requirements-grid">
+                    <div class="requirement-item">
+                        <div class="requirement-icon">📚</div>
+                        <div class="requirement-title">Образование</div>
+                        <div class="requirement-desc">9 или 11 классов. Диплом ОГЭ или ЕГЭ. Конкурс по аттестату.</div>
+                    </div>
+                    <div class="requirement-item">
+                        <div class="requirement-icon">🏥</div>
+                        <div class="requirement-title">Здоровье</div>
+                        <div class="requirement-desc">Медицинская справка 086-у. Нет ограничений по зрению для обучения.</div>
+                    </div>
+                    <div class="requirement-item">
+                        <div class="requirement-icon">👤</div>
+                        <div class="requirement-title">Возраст</div>
+                        <div class="requirement-desc">С 15 лет (после 9 кл.) или с 17 лет (после 11 кл.). Нет ограничений по полу.</div>
+                    </div>
+                    <div class="requirement-item">
+                        <div class="requirement-icon">📄</div>
+                        <div class="requirement-title">Документы</div>
+                        <div class="requirement-desc">Паспорт, аттестат, фото, мед. справка, СНИЛС, ИНН.</div>
+                    </div>
+                    <div class="requirement-item">
+                        <div class="requirement-icon">🎯</div>
+                        <div class="requirement-title">Для работы машинистом</div>
+                        <div class="requirement-desc">Острота зрения не ниже 0.8, нормальный слух, без хронических болезней.</div>
+                    </div>
+                    <div class="requirement-item">
+                        <div class="requirement-icon">💪</div>
+                        <div class="requirement-title">Личные качества</div>
+                        <div class="requirement-desc">Ответственность, внимательность, стрессоустойчивость, техническое мышление.</div>
+                    </div>
+                </div>
+
+                <div style="margin-top:30px; padding:25px; background:var(--card-bg); border:1px solid rgba(227,30,36,0.2); border-radius:16px;">
+                    <h4 style="font-family:'Montserrat',sans-serif; font-size:16px; font-weight:700; margin-bottom:15px; color:var(--accent);">🎓 Ведущие колледжи</h4>
+                    <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+                        <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:var(--gray);">
+                            <i class="fas fa-train" style="color:var(--primary); width:15px;"></i>
+                            Колледжи при университетах РУТ (МИИТ), РГУПС, ПГУПС
+                        </li>
+                        <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:var(--gray);">
+                            <i class="fas fa-train" style="color:var(--primary); width:15px;"></i>
+                            Железнодорожные техникумы в 85 городах России
+                        </li>
+                        <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:var(--gray);">
+                            <i class="fas fa-train" style="color:var(--primary); width:15px;"></i>
+                            Техникумы с целевым обучением от РЖД (с гарантией работы)
+                        </li>
+                        <li style="display:flex; align-items:center; gap:10px; font-size:13px; color:var(--gray);">
+                            <i class="fas fa-train" style="color:var(--primary); width:15px;"></i>
+                            Профессиональные учебные центры Желдорреммаш и СТМ
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Факты и цифры</div>
+            <h2 class="section-title">Железная дорога <span>в цифрах</span></h2>
+        </div>
+        <div class="numbers-grid">
+            <div class="number-item animate-on-scroll">
+                <div class="number-icon">🛤️</div>
+                <div class="number-value"><span class="counter" data-target="86">0</span><span class="number-suffix">к</span></div>
+                <div class="number-label">км — протяжённость железных дорог России</div>
+            </div>
+            <div class="number-item animate-on-scroll">
+                <div class="number-icon">🚂</div>
+                <div class="number-value"><span class="counter" data-target="20">0</span><span class="number-suffix">к+</span></div>
+                <div class="number-label">локомотивов в парке ОАО «РЖД»</div>
+            </div>
+            <div class="number-item animate-on-scroll">
+                <div class="number-icon">👷</div>
+                <div class="number-value"><span class="counter" data-target="1">0</span><span class="number-suffix">млн</span></div>
+                <div class="number-label">сотрудников работают в РЖД</div>
+            </div>
+            <div class="number-item animate-on-scroll">
+                <div class="number-icon">📦</div>
+                <div class="number-value"><span class="counter" data-target="1300">0</span><span class="number-suffix">млн т</span></div>
+                <div class="number-label">грузов перевозится по ж/д в год</div>
+            </div>
+            <div class="number-item animate-on-scroll">
+                <div class="number-icon">🎓</div>
+                <div class="number-value"><span class="counter" data-target="85">0</span><span class="number-suffix">+</span></div>
+                <div class="number-label">колледжей готовят специалистов ЭПС</div>
+            </div>
+            <div class="number-item animate-on-scroll">
+                <div class="number-icon">🏭</div>
+                <div class="number-value"><span class="counter" data-target="17">0</span><span class="number-suffix"></span></div>
+                <div class="number-label">локомотиворемонтных заводов в России</div>
+            </div>
+            <div class="number-item animate-on-scroll">
+                <div class="number-icon">💰</div>
+                <div class="number-value"><span class="counter" data-target="80">0</span><span class="number-suffix">к+</span></div>
+                <div class="number-label">рублей — средняя зарплата машиниста</div>
+            </div>
+            <div class="number-item animate-on-scroll">
+                <div class="number-icon">🛡️</div>
+                <div class="number-value"><span class="counter" data-target="99">0</span><span class="number-suffix">%</span></div>
+                <div class="number-label">трудоустройство выпускников ЭПС</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROSPECTS -->
+<section class="prospects" id="prospects">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Перспективы</div>
+            <h2 class="section-title">Будущее <span>профессии ЭПС</span></h2>
+            <p class="section-desc">Железная дорога развивается, а вместе с ней растут возможности для специалистов</p>
+        </div>
+        <div class="prospects-grid">
+            <div class="prospect-card animate-on-scroll">
+                <div class="prospect-icon">🤖</div>
+                <div class="prospect-title">Цифровизация и автоматика</div>
+                <div class="prospect-desc">РЖД активно внедряет системы автоведения (САВПЭ, КЛУБ-У), АТДМ, АСУ-Т. Специалисты с пониманием цифровых систем особенно востребованы.</div>
+                <div class="prospect-metrics">
+                    <div class="prospect-metric">
+                        <span style="font-size:11px; color:var(--gray);">Инвестиции в цифру</span>
+                        <div class="prospect-metric-bar"><div class="prospect-metric-fill" style="width:85%"></div></div>
+                        <span class="prospect-metric-value">85%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="prospect-card animate-on-scroll">
+                <div class="prospect-icon">⚡</div>
+                <div class="prospect-title">Электрификация новых участков</div>
+                <div class="prospect-desc">Продолжается электрификация БАМа, Восточного полигона, новых линий. Потребность в машинистах электровозов растёт, создаются новые депо.</div>
+                <div class="prospect-metrics">
+                    <div class="prospect-metric">
+                        <span style="font-size:11px; color:var(--gray);">Рост вакансий</span>
+                        <div class="prospect-metric-bar"><div class="prospect-metric-fill" style="width:70%"></div></div>
+                        <span class="prospect-metric-value">+70%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="prospect-card animate-on-scroll">
+                <div class="prospect-icon">🚅</div>
+                <div class="prospect-title">ВСМ Москва — Санкт-Петербург</div>
+                <div class="prospect-desc">Строительство высокоскоростной магистрали — один из крупнейших проектов десятилетия. Тысячи новых рабочих мест для специалистов железнодорожного транспорта.</div>
+                <div class="prospect-metrics">
+                    <div class="prospect-metric">
+                        <span style="font-size:11px; color:var(--gray);">Новых рабочих мест</span>
+                        <div class="prospect-metric-bar"><div class="prospect-metric-fill" style="width:90%"></div></div>
+                        <span class="prospect-metric-value">20 000+</span>
+                    </div>
+                </div>
+            </div>
+            <div class="prospect-card animate-on-scroll">
+                <div class="prospect-icon">🌿</div>
+                <div class="prospect-title">Водородные локомотивы</div>
+                <div class="prospect-desc">РЖД ведёт разработку и испытания водородного тепловоза ТЭМ23H. Специалисты ЭПС, знающие новые типы тяги, будут в авангарде профессии.</div>
+                <div class="prospect-metrics">
+                    <div class="prospect-metric">
+                        <span style="font-size:11px; color:var(--gray);">Год запуска первого</span>
+                        <div class="prospect-metric-bar"><div class="prospect-metric-fill" style="width:60%"></div></div>
+                        <span class="prospect-metric-value">2025+</span>
+                    </div>
+                </div>
+            </div>
+            <div class="prospect-card animate-on-scroll">
+                <div class="prospect-icon">📈</div>
+                <div class="prospect-title">Рост грузооборота</div>
+                <div class="prospect-desc">Переориентация торговли на восток, развитие коридора «Север — Юг», увеличение контейнерных перевозок — всё это требует всё больше локомотивных бригад.</div>
+                <div class="prospect-metrics">
+                    <div class="prospect-metric">
+                        <span style="font-size:11px; color:var(--gray);">Прирост перевозок</span>
+                        <div class="prospect-metric-bar"><div class="prospect-metric-fill" style="width:75%"></div></div>
+                        <span class="prospect-metric-value">+30%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="prospect-card animate-on-scroll">
+                <div class="prospect-icon">🎓</div>
+                <div class="prospect-title">Продолжение образования</div>
+                <div class="prospect-desc">Диплом ЭПС — основа для поступления в РГУПС, МИИТ/РУТ, ПГУПС, ОмГУПС на льготных условиях. Высшее образование открывает путь в управление и проектирование.</div>
+                <div class="prospect-metrics">
+                    <div class="prospect-metric">
+                        <span style="font-size:11px; color:var(--gray);">Поступают в вуз</span>
+                        <div class="prospect-metric-bar"><div class="prospect-metric-fill" style="width:40%"></div></div>
+                        <span class="prospect-metric-value">40%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Вопросы и ответы</div>
+            <h2 class="section-title">Часто задаваемые <span>вопросы</span></h2>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Могут ли девушки поступить на специальность ЭПС?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Да! Нет никаких ограничений по полу для поступления и обучения. На должности слесаря и в ряде административных позиций женщины работают успешно. Однако профессия машиниста согласно действующему законодательству (Приказ Минздрава) входит в перечень работ с вредными условиями, ограниченных для женщин. Но это не исключает возможности работать в отрасли на других должностях.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Есть ли «целевое» обучение с гарантией работы в РЖД?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Да! РЖД и аффилированные компании заключают договоры о целевом обучении с лучшими студентами. Целевик получает повышенную стипендию и гарантированное рабочее место после получения диплома. Взамен он обязан отработать в компании не менее 3–5 лет. Информацию о целевых местах уточняй в своём колледже или на сайте work.rzd.ru.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Сколько времени нужно, чтобы стать машинистом?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        После окончания колледжа (4 года) нужно поработать помощником машиниста минимум 3 года, изучить участок и сдать экзамены. Итого: примерно через 7 лет после окончания 9-го класса можно стать машинистом. Это реальный и достижимый срок при наличии желания и усердия.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Какой режим работы у машиниста? Нужно ли работать по ночам?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Да, работа посменная и включает ночные смены, выходные и праздники. Это специфика профессии — поезда ходят круглосуточно. Зато за ночные часы, сверхурочные и праздники платятся надбавки (50–100% к тарифу). Суммарное рабочее время не превышает нормы, а за каждую поездку с «ночными» часами идёт дополнительная оплата.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Что такое «класс квалификации» машиниста и как он влияет на зарплату?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Машинисты имеют 3 класса: 3-й — начальный, 2-й — после стажа и экзамена, 1-й — высший класс. Каждый класс даёт надбавку к тарифной ставке: 3-й класс — 10%, 2-й — 25%, 1-й — 50%. Машинист 1-го класса зарабатывает значительно больше, чем коллега 3-го класса при одинаковом числе поездок.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Можно ли после ЭПС поступить в университет?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Обязательно! Диплом СПО даёт право поступить в высшее учебное заведение на льготных условиях — без ЕГЭ, по внутренним вступительным испытаниям. Железнодорожные университеты (РУТ-МИИТ, РГУПС, ПГУПС, ОмГУПС, ДвГУПС) с удовольствием принимают выпускников железнодорожных колледжей. Нередко можно поступить на 2–3 курс сразу.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Насколько опасна работа машиниста?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Профессия относится к работам с повышенной ответственностью, но не является экстремально опасной при соблюдении правил. Жёсткая система требований, обязательный предрейсовый осмотр (психофизиологический контроль), современные системы безопасности (КЛУБ-У, ТСКБМ, КПД) существенно снижают риски. Именно поэтому профессия требует высокой дисциплины и внимательности.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-content animate-on-scroll">
+            <div class="cta-icon">🚄</div>
+            <h2 class="cta-title">Готов выбрать<br><span style="color:var(--primary);">профессию машиниста?</span></h2>
+            <p class="cta-desc">
+                Специальность ЭПС — это не просто работа. Это управление многотонными машинами, 
+                ответственность за сотни людей и грузов, стабильный доход и уважение.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://www.rzd.ru/ru/9367" target="_blank" class="btn-primary">
+                    <i class="fas fa-external-link-alt"></i>
+                    Работа в РЖД
+                </a>
+                <a href="#professions" class="btn-secondary">
+                    <i class="fas fa-train"></i>
+                    Изучить профессии
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a href="#" class="nav-logo" style="margin-bottom:15px; display:inline-flex;">
+                    <div class="nav-logo-icon">ЭПС</div>
+                    <div>
+                        <div class="nav-logo-text">Электро<span>Подвижной</span>Состав</div>
+                        <span class="nav-logo-sub">Специальность 23.02.06</span>
+                    </div>
+                </a>
+                <p class="footer-brand-desc">
+                    Информационный портал о специальности «Техническое обслуживание и ремонт электроподвижного состава». Всё о профессиях машиниста, помощника и слесаря.
+                </p>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="footer-social"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="footer-social"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-col-title">Профессии</div>
+                <ul class="footer-links">
+                    <li><a href="#professions"><i class="fas fa-chevron-right"></i> Помощник машиниста</a></li>
+                    <li><a href="#professions"><i class="fas fa-chevron-right"></i> Слесарь 3 разряда</a></li>
+                    <li><a href="#professions"><i class="fas fa-chevron-right"></i> Машинист электровоза</a></li>
+                    <li><a href="#professions"><i class="fas fa-chevron-right"></i> Машинист тепловоза</a></li>
+                    <li><a href="#professions"><i class="fas fa-chevron-right"></i> Машинист-инструктор</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Места работы</div>
+                <ul class="footer-links">
+                    <li><a href="#workplaces"><i class="fas fa-chevron-right"></i> Лок. рем. заводы</a></li>
+                    <li><a href="#workplaces"><i class="fas fa-chevron-right"></i> Сервисные депо</a></li>
+                    <li><a href="#workplaces"><i class="fas fa-chevron-right"></i> Эксплуат. депо</a></li>
+                    <li><a href="#rzd"><i class="fas fa-chevron-right"></i> ОАО «РЖД»</a></li>
+                    <li><a href="#rzd"><i class="fas fa-chevron-right"></i> АО «Желдорреммаш»</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Полезные ссылки</div>
+                <ul class="footer-links">
+                    <li><a href="https://www.rzd.ru" target="_blank"><i class="fas fa-external-link-alt"></i> Сайт РЖД</a></li>
+                    <li><a href="https://work.rzd.ru" target="_blank"><i class="fas fa-external-link-alt"></i> Работа в РЖД</a></li>
+                    <li><a href="https://www.zdrm.ru" target="_blank"><i class="fas fa-external-link-alt"></i> Желдорреммаш</a></li>
+                    <li><a href="https://miit.ru" target="_blank"><i class="fas fa-external-link-alt"></i> РУТ (МИИТ)</a></li>
+                    <li><a href="https://rgups.ru" target="_blank"><i class="fas fa-external-link-alt"></i> РГУПС</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                © 2025 <span>ЭПС</span> — Электроподвижной состав. Информационный портал.
+            </div>
+            <div class="footer-rzd">
+                <div class="footer-rzd-text">
+                    Специальность 23.02.06<br>
+                    <span style="color:var(--primary); font-weight:700;">Профессия будущего</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ===== LOADER =====
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('loader').classList.add('hidden');
+        }, 2200);
+    });
+
+    // ===== PARTICLES =====
+    function createParticles() {
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.cssText = `
+                left: ${Math.random() * 100}%;
+                animation-duration: ${5 + Math.random() * 10}s;
+                animation-delay: ${Math.random() * 5}s;
+                width: ${1 + Math.random() * 3}px;
+                height: ${1 + Math.random() * 3}px;
+                opacity: ${0.3 + Math.random() * 0.7};
+            `;
+            container.appendChild(p);
+        }
+    }
+    createParticles();
+
+    // ===== NAVBAR =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // ===== MOBILE NAV =====
+    function toggleMobileNav() {
+        document.getElementById('mobileNav').classList.toggle('open');
+        document.getElementById('overlay').classList.toggle('open');
+    }
+
+    function closeMobileNav() {
+        document.getElementById('mobileNav').classList.remove('open');
+        document.getElementById('overlay').classList.remove('open');
+    }
+
+    // ===== WORKPLACE TABS =====
+    function showWorkplace(id) {
+        document.querySelectorAll('.workplace-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.workplace-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById('wp-' + id).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // ===== FAQ =====
+    function toggleFaq(el) {
+        const item = el.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+        
+        document.querySelectorAll('.faq-item').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+
+        if (!isOpen) {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+    }
+
+    // ===== SCROLL ANIMATIONS =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                
+                // Animate skill bars
+                entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-width') + '%';
+                });
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        observer.observe(el);
+    });
+
+    // ===== COUNTER ANIMATION =====
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counter = entry.target;
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current).toLocaleString('ru');
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target.toLocaleString('ru');
+                    }
+                };
+                updateCounter();
+                counterObserver.unobserve(counter);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter').forEach(counter => {
+        counterObserver.observe(counter);
+    });
+
+    // ===== SMOOTH SCROLL =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return;
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ===== STAGGER ANIMATION =====
+    document.querySelectorAll('.animate-on-scroll').forEach((el, i) => {
+        el.style.transitionDelay = (i % 4) * 0.1 + 's';
+    });
+</script>
+</body>
+</html>
